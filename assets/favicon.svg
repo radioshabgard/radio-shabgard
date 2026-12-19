@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="رادیو شبگرد">
+  <!-- Outer void frame -->
+  <rect x="0" y="0" width="16" height="16" fill="#070917"/>
+  <!-- Pixel-art beveled border (cyan + purple) -->
+  <rect x="1" y="0" width="14" height="1" fill="#4df3ff"/>
+  <rect x="1" y="15" width="14" height="1" fill="#b84dff"/>
+  <rect x="0" y="1" width="1" height="14" fill="#4df3ff"/>
+  <rect x="15" y="1" width="1" height="14" fill="#b84dff"/>
+  <rect x="1" y="1" width="14" height="14" fill="#10183d"/>
+  <!-- Glowing cyan moon -->
+  <rect x="9" y="2" width="3" height="3" fill="#4df3ff"/>
+  <rect x="8" y="3" width="1" height="1" fill="#4df3ff"/>
+  <rect x="10" y="3" width="1" height="1" fill="#c8fcff"/>
+  <!-- Wolf ears & silhouette head -->
+  <rect x="3" y="4" width="1" height="3" fill="#6f9cff"/>
+  <rect x="7" y="4" width="1" height="3" fill="#6f9cff"/>
+  <rect x="4" y="5" width="1" height="1" fill="#b84dff"/>
+  <rect x="6" y="5" width="1" height="1" fill="#b84dff"/>
+  <rect x="3" y="6" width="5" height="4" fill="#2c4ca6"/>
+  <rect x="4" y="6" width="3" height="5" fill="#6f9cff"/>
+  <rect x="3" y="7" width="1" height="2" fill="#4f75d6"/>
+  <rect x="7" y="7" width="1" height="2" fill="#4f75d6"/>
+  <!-- Amber wolf eyes (matching logo!) -->
+  <rect x="4" y="7" width="1" height="1" fill="#f6c445"/>
+  <rect x="6" y="7" width="1" height="1" fill="#f6c445"/>
+  <!-- Wolf snout & nose -->
+  <rect x="5" y="9" width="1" height="1" fill="#070917"/>
+  <rect x="5" y="10" width="1" height="1" fill="#d9e6ff"/>
+  <!-- Radio frequency bar at bottom -->
+  <rect x="3" y="12" width="2" height="1" fill="#f04ec8"/>
+  <rect x="6" y="12" width="4" height="1" fill="#4df3ff"/>
+  <rect x="11" y="12" width="2" height="1" fill="#f6c445"/>
+</svg>

@@ -1,0 +1,28 @@
+{
+  "podcastName": "رادیو شبگرد",
+  "rssUrl": "https://anchor.fm/s/11ac2665c/podcast/rss",
+  "source": "rss",
+  "lastSynced": "2026-12-19T13:18:05Z",
+  "channel": {
+    "title": "Radio Shabgard",
+    "description": "اینجا رادیو شبگرد است؛ پناهگاهی برای لحظاتی که شهر به خواب رفته و فکرها بیدار می‌شوند. من «آقای ناشناس» هستم و در هر اپیزود، سراغ همان تکه‌هایی از زندگی می‌روم که لابلای روزمرگی‌هایمان در ایران گم شده‌اند. از دلتنگی‌های عصر جمعه تا لذت‌های کوچکی که یادمان رفته تماشایشان کنیم. اگر دنبال صدایی می‌گردید که شبیه به خودتان باشد، خوش آمدید؛ ما در تاریکی شب، به دنبال نورِ واقعیت‌های ساده می‌گردیم.",
+    "link": "https://podcasters.spotify.com/pod/show/mahdi-valizadeh3",
+    "cover": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47339151/47339151-1795946845277-79257ade92a27.jpg"
+  },
+  "episodes": [
+    {
+      "guid": "48d9761c-d245-406c-8fec-781af2c8bdf1",
+      "number": "01",
+      "title": "Ep1 - رادیو شبگرد",
+      "description": "این اولین اپیزود از رادیو شبگرد ، در قسمت اول مقدمه ای برای شروع اپیزود های اینده پادکست رو داریم ، امیدوارم زمان های دلنشینی رو با هم سپری کنیم",
+      "duration": "03:03",
+      "date": "2026-11-29",
+      "cover": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/47339151/47339151-1795946932343-a29dc38074b33.jpg",
+      "audioUrl": "https://anchor.fm/s/11ac2665c/podcast/play/130302643/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-29%2Fe71bc4d8-406d-5dad-87cf-314d6f019f4f.mp3",
+      "spotifyUrl": "https://open.spotify.com/episode/392fNXz7eYa93H3OgdRDjk",
+      "castboxUrl": "",
+      "appleUrl": "",
+      "published": true
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070917">
+  <meta name="description" content="رادیو شبگرد با اجرای آقای ناشناس؛ پناهگاهی برای لحظاتی که شهر به خواب رفته و فکرها بیدار می‌شوند.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="رادیو شبگرد | فرکانسِ بعد از نیمه‌شب">
+  <meta property="og:description" content="پناهگاهی برای لحظاتی که شهر به خواب رفته و فکرها بیدار می‌شوند — همراه با آقای ناشناس.">
+  <meta property="og:image" content="assets/night-city-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="رادیو شبگرد | فرکانسِ بعد از نیمه‌شب">
+  <meta name="twitter:description" content="پناهگاهی برای لحظاتی که شهر به خواب رفته و فکرها بیدار می‌شوند — همراه با آقای ناشناس.">
+  <meta name="twitter:image" content="assets/night-city-hero.jpg">
+  <title>رادیو شبگرد | فرکانسِ بعد از نیمه‌شب</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="رادیو شبگرد | RSS" href="https://anchor.fm/s/11ac2665c/podcast/rss">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="صفحه اصلی رادیو شبگرد">
+        <span class="brand-avatar">
+          <img class="px-art" src="assets/night-room-reference.webp" alt="لوگوی رادیو شبگرد">
+        </span>
+        <span class="brand-copy">
+          <strong>رادیو شبگرد</strong>
+          <small>فرکانسِ بعد از نیمه‌شب</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="main-nav">
+        <svg class="px-icon" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+          <rect x="1" y="2" width="10" height="2"/>
+          <rect x="1" y="5" width="10" height="2"/>
+          <rect x="1" y="8" width="10" height="2"/>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="منوی اصلی">
+        <a class="active" href="index.html" aria-current="page">خانه</a>
+        <a href="episodes.html">اپیزودها</a>
+        <a href="about.html">درباره آقای ناشناس</a>
+        <a class="nav-cta" href="#latest">
+          <svg class="px-icon px-icon-sm" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+            <rect x="3" y="1" width="2" height="10"/><rect x="5" y="2" width="2" height="8"/><rect x="7" y="4" width="2" height="4"/><rect x="9" y="5" width="1" height="2"/>
+          </svg>
+          <span>پخش زنده</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <canvas class="hero-canvas" id="night-canvas" aria-hidden="true"></canvas>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="blink-dot" aria-hidden="true"></span>
+            <span>BROADCAST // 00:00 AM</span>
+          </div>
+
+          <h1>وقتی شهر<br><em>خاموش می‌شود،</em><br>ما روشن می‌مانیم.<span class="blink-cursor" aria-hidden="true"></span></h1>
+
+          <p class="hero-sub">
+            اینجا <strong>رادیو شبگرد</strong> است؛ همراه با <strong>آقای ناشناس</strong>.
+            پناهگاهی برای لحظاتی که شهر به خواب رفته و فکرها بیدار می‌شوند.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#latest">
+              <svg class="px-icon px-icon-sm" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <rect x="3" y="1" width="2" height="10"/><rect x="5" y="2" width="2" height="8"/><rect x="7" y="4" width="2" height="4"/><rect x="9" y="5" width="1" height="2"/>
+              </svg>
+              <span>ورود به موج شب</span>
+            </a>
+            <a class="btn btn-ghost" href="episodes.html">
+              <svg class="px-icon px-icon-sm" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <rect x="1" y="2" width="10" height="8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="5" width="2" height="2"/><rect x="7" y="5" width="2" height="2"/>
+              </svg>
+              <span>آرشیو اپیزودها</span>
+            </a>
+          </div>
+
+          <div class="hero-hud" aria-label="اطلاعات فرکانس">
+            <span class="hud-item">FM <b>88.8</b></span>
+            <span class="hud-sep" aria-hidden="true"></span>
+            <span class="hud-item">HOST: <b>MR. UNKNOWN</b></span>
+            <span class="hud-sep" aria-hidden="true"></span>
+            <span class="hud-item" id="rss-sync-badge">RSS SYNC</span>
+          </div>
+        </div>
+
+        <div class="hero-monitor-wrap">
+          <div class="studio-monitor">
+            <div class="px-titlebar">
+              <span class="px-titlebar-label">STUDIO_CAM_08.CRT</span>
+              <span class="px-titlebar-dots">
+                <i class="dot-amber"></i>
+                <i class="dot-purple"></i>
+                <i class="dot-cyan"></i>
+              </span>
+            </div>
+            <div class="monitor-screen">
+              <span class="monitor-pip tl" aria-hidden="true"></span>
+              <span class="monitor-pip tr" aria-hidden="true"></span>
+              <img class="px-art" src="assets/night-room-reference.webp" alt="لوگوی پیکسل‌آرت رادیو شبگرد؛ آقای ناشناس در اتاق شب با پنجره‌ای رو به ماه و شهر نئونی">
+            </div>
+            <div class="monitor-footer">
+              <span class="monitor-host">
+                <span class="blink-dot blink-dot-amber" aria-hidden="true"></span>
+                RADIO SHABGARD
+              </span>
+              <span class="monitor-led">REC ● CH-01</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-ticker">
+        <div class="container ticker-inner">
+          <span><span class="accent">●</span> NIGHT CITY / SECTOR 08</span>
+          <span>MODE: <span class="cyan">RSS AUTO-SYNC</span></span>
+          <span>EST. AFTER DARK</span>
+          <span>© RADIO SHABGARD</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="px-divider" aria-hidden="true"></div>
+
+    <section class="signal-banner">
+      <div class="container signal-banner-inner">
+        <span class="px-badge px-badge-magenta px-badge-mono">01 / SIGNAL</span>
+        <p>ما در تاریکی شب، به دنبال نورِ واقعیت‌های ساده می‌گردیم.</p>
+        <span class="banner-tail px-badge px-badge-amber px-badge-term">CH 88.8 OK</span>
+      </div>
+    </section>
+
+    <div class="px-divider" aria-hidden="true"></div>
+
+    <section class="section" id="latest">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">
+              <span class="blink-dot" aria-hidden="true"></span>
+              LATEST TRANSMISSION
+            </span>
+            <h2>آخرین موج <b>شبگرد</b></h2>
+          </div>
+          <a class="btn-link" href="episodes.html">
+            <span>همه اپیزودها</span>
+            <svg class="px-icon px-icon-sm" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+              <rect x="3" y="5" width="8" height="2"/><rect x="4" y="3" width="2" height="2"/><rect x="4" y="7" width="2" height="2"/><rect x="2" y="5" width="2" height="2"/>
+            </svg>
+          </a>
+        </div>
+
+        <article class="px-window px-window-cyan" id="featured-episode">
+          <div class="px-titlebar">
+            <span class="px-titlebar-label">TRANSMISSION_001.DAT // LOADING...</span>
+            <span class="px-titlebar-dots">
+              <i class="dot-amber"></i>
+              <i class="dot-magenta"></i>
+              <i class="dot-cyan"></i>
+            </span>
+          </div>
+          <div class="featured-grid">
+            <div class="featured-cover-cell">
+              <div class="cover-bezel">
+                <img class="px-art" src="assets/night-room-reference.webp" alt="کاور رادیو شبگرد">
+              </div>
+              <div class="cover-meta-row">
+                <span class="px-badge px-badge-magenta px-badge-mono"><span class="blink-dot"></span> ON AIR</span>
+                <span class="px-badge px-badge-amber px-badge-mono">EP. 001</span>
+              </div>
+            </div>
+            <div class="featured-body">
+              <div class="episode-badges">
+                <span class="px-badge px-badge-mono">HOST: MR. UNKNOWN</span>
+              </div>
+              <h3 dir="auto">Ep1 - رادیو شبگرد</h3>
+              <p>در حال دریافت آخرین اطلاعات اپیزود از فید RSS...</p>
+              <div class="episode-actions">
+                <div class="platform-links">
+                  <a class="btn btn-primary btn-sm" href="https://open.spotify.com/episode/392fNXz7eYa93H3OgdRDjk" target="_blank" rel="noopener noreferrer">شنیدن در اسپاتیفای</a>
+                </div>
+                <a class="btn-link" href="episodes.html">مشاهده آرشیو</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="px-divider" aria-hidden="true"></div>
+
+    <section class="note-section">
+      <div class="container">
+        <div class="px-window px-window-purple note-box">
+          <div class="px-titlebar">
+            <span class="px-titlebar-label">NIGHT_NOTE.TXT // 02:14 AM</span>
+            <span class="px-titlebar-dots">
+              <i class="dot-amber"></i>
+              <i class="dot-purple"></i>
+              <i class="dot-cyan"></i>
+            </span>
+          </div>
+          <div class="note-content">
+            <span class="section-kicker" style="justify-content:center;">A NOTE FROM THE STUDIO</span>
+            <p class="note-quote">«بعضی صداها برای شنیده‌شدن ساخته نشده‌اند؛<br>برای این‌اند که <em>تنها نباشی.</em>»</p>
+            <span class="note-signature">
+              <span class="blink-dot blink-dot-amber" aria-hidden="true"></span>
+              — آقای ناشناس
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="px-divider" aria-hidden="true"></div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">TUNER // CONNECT</span>
+            <h2>فرکانس‌های <b>رادیو شبگرد</b></h2>
+          </div>
+        </div>
+
+        <div class="signal-grid">
+          <a class="px-window px-window-cyan signal-card" href="episodes.html">
+            <div class="px-titlebar">
+              <span class="px-titlebar-label">ARCHIVE.DIR</span>
+              <span class="px-titlebar-dots"><i class="dot-cyan"></i></span>
+            </div>
+            <div class="signal-card-body">
+              <div class="signal-icon-box" aria-hidden="true">
+                <svg class="px-icon px-icon-lg" viewBox="0 0 16 16" fill="currentColor">
+                  <rect x="2" y="3" width="12" height="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <rect x="4" y="6" width="3" height="3"/><rect x="9" y="6" width="3" height="3"/>
+                  <rect x="5" y="10" width="6" height="1"/>
+                </svg>
+              </div>
+              <span class="signal-title">آرشیو صداها</span>
+              <p class="signal-desc">برگرد به موج‌هایی که از دست دادی و هر اپیزود را همین‌جا بشنو.</p>
+              <span class="signal-foot">ورود به آرشیو ←</span>
+            </div>
+          </a>
+
+          <a class="px-window px-window-purple signal-card" href="about.html">
+            <div class="px-titlebar">
+              <span class="px-titlebar-label">MR_UNKNOWN.SYS</span>
+              <span class="px-titlebar-dots"><i class="dot-purple"></i></span>
+            </div>
+            <div class="signal-card-body">
+              <div class="signal-icon-box" aria-hidden="true">
+                <svg class="px-icon px-icon-lg" viewBox="0 0 16 16" fill="currentColor">
+                  <rect x="5" y="2" width="6" height="6"/>
+                  <rect x="3" y="9" width="10" height="5"/>
+                  <rect x="6" y="4" width="1" height="1" fill="#f6c445"/>
+                  <rect x="9" y="4" width="1" height="1" fill="#f6c445"/>
+                </svg>
+              </div>
+              <span class="signal-title">درباره آقای ناشناس</span>
+              <p class="signal-desc">داستان این اتاق شبانه و دلیل روشن‌ماندن این فرکانس را بخوان.</p>
+              <span class="signal-foot">خواندن داستان ←</span>
+            </div>
+          </a>
+
+          <a class="px-window px-window-magenta signal-card" href="https://castbox.fm/vh/7511100" target="_blank" rel="noopener noreferrer">
+            <div class="px-titlebar">
+              <span class="px-titlebar-label">CASTBOX.FM</span>
+              <span class="px-titlebar-dots"><i class="dot-magenta"></i></span>
+            </div>
+            <div class="signal-card-body">
+              <div class="signal-icon-box" aria-hidden="true">
+                <svg class="px-icon px-icon-lg" viewBox="0 0 16 16" fill="currentColor">
+                  <rect x="3" y="4" width="2" height="8"/>
+                  <rect x="5" y="2" width="6" height="2"/>
+                  <rect x="11" y="4" width="2" height="8"/>
+                  <rect x="5" y="12" width="6" height="2"/>
+                  <rect x="6" y="6" width="2" height="4"/>
+                  <rect x="8" y="7" width="2" height="2"/>
+                </svg>
+              </div>
+              <span class="signal-title">شنیدن در کست‌باکس</span>
+              <p class="signal-desc">رادیو شبگرد را در کست‌باکس دنبال کن و هیچ اپیزودی را از دست نده.</p>
+              <span class="signal-foot">ورود به کست‌باکس ↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="px-divider" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-block">
+        <img class="px-art" src="assets/night-room-reference.webp" alt="">
+        <div>
+          <div class="footer-brand-name">رادیو شبگرد</div>
+          <p class="footer-tagline">برای تمام فکرهایی که هنوز بیدارند — آقای ناشناس</p>
+        </div>
+      </div>
+      <div class="footer-right">
+        <a class="px-badge px-badge-amber px-badge-mono" href="https://castbox.fm/vh/7511100" target="_blank" rel="noopener noreferrer">CASTBOX</a>
+        <a class="px-badge px-badge-mono" href="https://open.spotify.com/episode/392fNXz7eYa93H3OgdRDjk" target="_blank" rel="noopener noreferrer">SPOTIFY</a>
+        <span class="footer-copy">© RADIO SHABGARD</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/ambient.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/player.js"></script>
+  <script src="assets/js/episodes.js"></script>
+</body>
+</html>
