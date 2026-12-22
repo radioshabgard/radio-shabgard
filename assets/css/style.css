@@ -1035,9 +1035,60 @@ img {
 }
 
 .player-play:disabled,
+.speed-button:disabled,
 .volume-button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+.player-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.speed-button {
+  height: 40px;
+  min-width: 50px;
+  padding: 0 8px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  border: 2px solid var(--cobalt);
+  background: var(--panel-2);
+  color: var(--ink);
+  font-family: var(--font-term);
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0.4px;
+  direction: ltr;
+  box-shadow: 3px 3px 0 #03040c;
+  transition: transform 0.08s steps(2), background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.speed-button:hover:not(:disabled) {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #04101a;
+  transform: translate(-1px, -1px);
+}
+
+.speed-button.is-custom-speed {
+  border-color: var(--amber);
+  color: var(--amber);
+  box-shadow: 3px 3px 0 #5b430a;
+}
+
+.speed-button.is-custom-speed:hover:not(:disabled) {
+  background: var(--amber);
+  border-color: #ffe28a;
+  color: #161002;
+}
+
+.speed-button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
 }
 
 .volume-button {
@@ -1766,7 +1817,14 @@ img {
     margin-inline: auto;
   }
   .player {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px;
+  }
+  .speed-button {
+    min-width: 46px;
+    padding: 0 6px;
+    font-size: 18px;
   }
   .volume-button {
     display: none;

@@ -33,9 +33,9 @@ COVERS_DIR = DATA_DIR / "covers"
 OUTPUT_FILE = DATA_DIR / "episodes.json"
 
 DEFAULT_PODCAST_NAME = "رادیو شبگرد"
-DEFAULT_COVER = "assets/night-room-reference.webp"
+DEFAULT_COVER = "assets/night-room-reference.gif"
 AUDIO_EXTS = {".mp3", ".ogg", ".m4a", ".wav"}
-IMAGE_EXTS = {".webp", ".png", ".jpg", ".jpeg"}
+IMAGE_EXTS = {".gif", ".webp", ".png", ".jpg", ".jpeg"}
 
 NS = {
     "itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd",

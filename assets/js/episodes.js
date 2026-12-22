@@ -1,6 +1,6 @@
 (() => {
   const DATA_URL = 'data/episodes.json';
-  const DEFAULT_COVER = 'assets/night-room-reference.webp';
+  const DEFAULT_COVER = 'assets/night-room-reference.gif';
 
   const icon = (name, fallback) => window.RadioShabgardIcons?.[name] || fallback;
 
@@ -94,7 +94,10 @@
           </div>
           <input class="player-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="موقعیت پخش">
         </div>
-        <button class="volume-button" type="button" aria-label="قطع صدا" aria-pressed="false">${icon('volume', '♫')}</button>
+        <div class="player-controls">
+          <button class="speed-button" type="button" aria-label="سرعت پخش: 1x — کلیک برای تغییر" title="تغییر سرعت پخش">1x</button>
+          <button class="volume-button" type="button" aria-label="قطع صدا" aria-pressed="false">${icon('volume', '♫')}</button>
+        </div>
       </div>
     `;
   };
@@ -147,7 +150,7 @@
 
     const ep = episodes[0];
     const cover = safeUrl(ep.cover) || DEFAULT_COVER;
-    const isLocalPixel = cover.endsWith('night-room-reference.webp');
+    const isLocalPixel = /night-room-reference\.(gif|webp)$/i.test(cover);
     const epNum3 = formatPad(ep.number, 3);
     const hasAudio = Boolean(safeUrl(ep.audioUrl));
     const spotifyEmbed = !hasAudio ? buildSpotifyEmbedMarkup(ep.spotifyUrl, ep.title) : '';
@@ -213,7 +216,7 @@
       .map((ep, idx) => {
         const themeClass = colorThemes[idx % colorThemes.length];
         const cover = safeUrl(ep.cover) || DEFAULT_COVER;
-        const isLocalPixel = cover.endsWith('night-room-reference.webp');
+        const isLocalPixel = /night-room-reference\.(gif|webp)$/i.test(cover);
         const epNum2 = formatPad(ep.number, 2);
         const epNum3 = formatPad(ep.number, 3);
         const hasAudio = Boolean(safeUrl(ep.audioUrl));

@@ -1,5 +1,51 @@
 (() => {
   const instances = new Set();
+  const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
+  const SPEED_STORAGE_KEY = 'radio-shabgard-playback-rate';
+
+  const formatRate = (rate) => `${rate}x`;
+
+  const readStoredRate = () => {
+    try {
+      const saved = Number(window.localStorage.getItem(SPEED_STORAGE_KEY));
+      return PLAYBACK_RATES.includes(saved) ? saved : 1;
+    } catch {
+      return 1;
+    }
+  };
+
+  const saveStoredRate = (rate) => {
+    try {
+      window.localStorage.setItem(SPEED_STORAGE_KEY, String(rate));
+    } catch {
+      // Ignore storage errors (private mode / blocked storage)
+    }
+  };
+
+  let currentRate = readStoredRate();
+
+  const applyRateToEntry = (entry, rate) => {
+    const { audio, speedBtn } = entry;
+    audio.defaultPlaybackRate = rate;
+    audio.playbackRate = rate;
+    if ('preservesPitch' in audio) audio.preservesPitch = true;
+    else if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
+    else if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = true;
+
+    if (speedBtn) {
+      const label = formatRate(rate);
+      speedBtn.textContent = label;
+      speedBtn.dataset.rate = String(rate);
+      speedBtn.classList.toggle('is-custom-speed', rate !== 1);
+      speedBtn.setAttribute('aria-label', `سرعت پخش: ${label} — کلیک برای تغییر`);
+    }
+  };
+
+  const setGlobalRate = (rate) => {
+    currentRate = PLAYBACK_RATES.includes(rate) ? rate : 1;
+    saveStoredRate(currentRate);
+    instances.forEach((entry) => applyRateToEntry(entry, currentRate));
+  };
 
   const icon = (name, fallback) => window.RadioShabgardIcons?.[name] || fallback;
 
@@ -42,6 +88,7 @@
     const progress = player.querySelector('.player-progress');
     const stateEl = player.querySelector('.player-state');
     const durationEl = player.querySelector('.player-duration');
+    const speedBtn = player.querySelector('.speed-button');
     const volumeBtn = player.querySelector('.volume-button');
     const audioSrc = (player.dataset.audioUrl || '').trim();
     const fallbackDuration = (player.dataset.duration || '').trim();
@@ -52,6 +99,7 @@
         playBtn.title = 'فایل صوتی مستقیم تنظیم نشده است.';
       }
       if (progress) progress.disabled = true;
+      if (speedBtn) speedBtn.disabled = true;
       if (volumeBtn) volumeBtn.disabled = true;
       if (stateEl) stateEl.textContent = 'بدون فایل صوتی مستقیم';
       if (durationEl) durationEl.textContent = fallbackDuration || '--:--';
@@ -62,7 +110,8 @@
     audio.preload = 'metadata';
     audio.src = audioSrc;
 
-    instances.add({ audio, player });
+    const entry = { audio, player, speedBtn };
+    instances.add(entry);
     let isSeeking = false;
 
     const setProgressVisual = (pct) => {
@@ -85,6 +134,8 @@
       playBtn.innerHTML = icon('play', '▶');
     }
     if (progress) progress.disabled = false;
+    if (speedBtn) speedBtn.disabled = false;
+    applyRateToEntry(entry, currentRate);
     if (volumeBtn) {
       volumeBtn.disabled = false;
       volumeBtn.innerHTML = icon('volume', '♫');
@@ -128,6 +179,14 @@
       });
     }
 
+    if (speedBtn) {
+      speedBtn.addEventListener('click', () => {
+        const idx = PLAYBACK_RATES.indexOf(currentRate);
+        const nextRate = PLAYBACK_RATES[(idx + 1) % PLAYBACK_RATES.length];
+        setGlobalRate(nextRate);
+      });
+    }
+
     if (volumeBtn) {
       volumeBtn.addEventListener('click', () => {
         audio.muted = !audio.muted;
@@ -139,11 +198,13 @@
     }
 
     audio.addEventListener('loadedmetadata', () => {
+      applyRateToEntry(entry, currentRate);
       syncDurationLabel();
       if (audio.paused && stateEl) stateEl.textContent = 'آماده پخش';
     });
 
     audio.addEventListener('play', () => {
+      applyRateToEntry(entry, currentRate);
       player.classList.add('is-playing');
       if (playBtn) {
         playBtn.innerHTML = icon('pause', '❚❚');
